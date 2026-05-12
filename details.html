@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails des Services | Yakerah Creations</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --blue: #002147; --orange: #f39c12; --light: #f8f9fa; }
+        
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; color: #333; line-height: 1.6; background: white; }
+        .header-detail { background: var(--blue); color: white; padding: 60px 5%; text-align: center; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+        .back-link { display: inline-block; color: var(--orange); text-decoration: none; font-weight: bold; margin-bottom: 20px; }
+        
+        .nav-details {
+    background: #002147; /* Ton bleu profond */
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+.nav-details .logo { font-weight: bold; font-size: 1.4rem; }
+.nav-details .logo span { color: #f39c12; }
+.nav-right { display: flex; gap: 20px; align-items: center; }
+.back-link { color: white; text-decoration: none; font-weight: 500; font-size: 0.9rem; }
+.back-link:hover { color: #f39c12; }
+#detailsLangSwitcher { padding: 5px 10px; border-radius: 5px; border: 1px solid #f39c12; background: transparent; color: white; cursor: pointer; }
+#detailsLangSwitcher option { background: #002147; }
+        h2 { color: var(--blue); border-left: 5px solid var(--orange); padding-left: 15px; margin-top: 50px; }
+        .service-card { background: var(--light); padding: 30px; border-radius: 15px; margin-bottom: 30px; }
+        .service-card h3 { color: var(--orange); margin-top: 0; }
+        .sub-list { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .sub-list li { background: white; padding: 10px 15px; border-radius: 8px; font-size: 0.95rem; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .sub-list i { color: var(--orange); font-size: 0.8rem; }
+
+        .methodology-box { background: var(--blue); color: white; padding: 40px; border-radius: 20px; margin-top: 40px; }
+        .method-item { margin-bottom: 25px; }
+        .method-item strong { color: var(--orange); font-size: 1.2rem; display: block; }
+
+        @media (max-width: 700px) { .sub-list { grid-template-columns: 1fr; } }
+
+        /* --- FOOTER STATIC STYLE --- */
+.footer-static {
+    background-color: #00152e; /* Bleu très sombre */
+    color: #ffffff;
+    padding: 60px 0 20px 0;
+    border-top: 5px solid #f39c12; /* Bordure orange */
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr; /* 3 colonnes bien proportionnées */
+    gap: 50px;
+    padding: 0 5%;
+}
+
+.footer-logo {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.footer-logo span {
+    color: #f39c12;
+}
+
+.footer-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: #bdc3c7;
+    margin-bottom: 25px;
+}
+
+.footer-column h3 {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    color: #ffffff;
+    position: relative;
+}
+
+/* Petite ligne sous les titres */
+.footer-column h3::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -10px;
+    width: 40px;
+    height: 2px;
+    background-color: #f39c12;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links li a {
+    color: #bdc3c7;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links li a:hover {
+    color: #f39c12;
+    padding-left: 8px;
+}
+
+.footer-info p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    color: #bdc3c7;
+}
+
+.footer-info i {
+    color: #f39c12;
+    width: 20px;
+}
+
+.footer-social a {
+    color: white;
+    font-size: 1.3rem;
+    margin-right: 20px;
+    transition: 0.3s;
+}
+
+.footer-social a:hover {
+    color: #f39c12;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+/* Responsive : On empile les colonnes sur mobile */
+@media (max-width: 850px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+    }
+    .footer-column h3::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .footer-info p {
+        justify-content: center;
+    }
+}
+    </style>
+</head>
+<body>
+<nav class="nav-details">
+    <div class="logo">YAKERAH <span>CREATIONS</span></div>
+    <div class="nav-right">
+        <a href="index.html" class="back-link" data-key="back_home">← Retour à l'accueil</a>
+        <select id="detailsLangSwitcher">
+            <option value="fr">FRANÇAIS</option>
+            <option value="en">ENGLISH</option>
+        </select>
+    </div>
+</nav>
+
+    <div class="container">
+    <!-- SECTION À PROPOS DÉTAILLÉE -->
+    <section id="about-detail">
+        <h2 data-key="det_why_title">Notre Engagement (Why Us)</h2>
+        <div class="service-card">
+            <ul class="sub-list">
+                <li data-key="det_why_1"><i class="fas fa-check"></i> Approche centrée sur le client</li>
+                <li data-key="det_why_2"><i class="fas fa-check"></i> Expertise locale </li>
+                <li data-key="det_why_3"><i class="fas fa-check"></i> Standards Internationaux</li>
+                <li data-key="det_why_4"><i class="fas fa-check"></i> Experts métier expérimentés</li>
+                <li data-key="det_why_5"><i class="fas fa-check"></i> Outils testés et approuvés</li>
+                <li data-key="det_why_6"><i class="fas fa-check"></i> Accompagnement de proximité (Follow-up)</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- TOUS LES SERVICES ET SUBDIVISIONS -->
+    <section id="all-services">
+        <h2 data-key="det_serv_title">Catalogue Complet des Services</h2>
+
+        <div class="service-card">
+            <h3 data-key="det_cat1_t">1. Formation et Renforcement des Capacités</h3>
+            <ul class="sub-list">
+                <li data-key="det_cat1_1"><i class="fas fa-chevron-right"></i> Conception et gestion de projet</li>
+                <li data-key="det_cat1_2"><i class="fas fa-chevron-right"></i> Développement du leadership</li>
+                <li data-key="det_cat1_3"><i class="fas fa-chevron-right"></i> Gestion en perspective globale</li>
+                <li data-key="det_cat1_4"><i class="fas fa-chevron-right"></i> Relations publiques & Comms</li>
+                <li data-key="det_cat1_5"><i class="fas fa-chevron-right"></i> Stratégie & Planification</li>
+                <li data-key="det_cat1_6"><i class="fas fa-chevron-right"></i> Développement entrepreneuriat</li>
+                <li data-key="det_cat1_7"><i class="fas fa-chevron-right"></i> Solutions Branding & Marketing</li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <h3 data-key="det_cat2_t">2. Solutions & Services de Conseil</h3>
+            <ul class="sub-list">
+                <li data-key="det_cat2_1"><i class="fas fa-chevron-right"></i> Création & Développement de concept</li>
+                <li data-key="det_cat2_2"><i class="fas fa-chevron-right"></i> Rédaction de propositions</li>
+                <li data-key="det_cat2_3"><i class="fas fa-chevron-right"></i> Solutions de Suivi & Évaluation (M&E)</li>
+                <li data-key="det_cat2_4"><i class="fas fa-chevron-right"></i> Reporting de projet</li>
+                <li data-key="det_cat2_5"><i class="fas fa-chevron-right"></i> Services de liaison publique</li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <h3 data-key="det_cat3_t">3. Coaching de Vie et Mentorat</h3>
+            <ul class="sub-list">
+                <li data-key="det_cat3_1"><i class="fas fa-chevron-right"></i> Incubation Inbound & Outbound</li>
+                <li data-key="det_cat3_2"><i class="fas fa-chevron-right"></i> Coaching de vie et Mentorat</li>
+                <li data-key="det_cat3_3"><i class="fas fa-chevron-right"></i> Renforcement des capacités</li>
+            </ul>
+        </div>
+
+        <div class="service-card">
+            <h3 data-key="det_cat4_t">4. Business Development Services</h3>
+            <ul class="sub-list">
+                <li data-key="det_cat4_1"><i class="fas fa-chevron-right"></i> Incubation d'entreprise</li>
+                <li data-key="det_cat4_2"><i class="fas fa-chevron-right"></i> Solutions de Branding</li>
+                <li data-key="det_cat4_3"><i class="fas fa-chevron-right"></i> Stratégies Marketing</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- MÉTHODOLOGIE DÉTAILLÉE -->
+    <section id="methodology">
+        <h2 data-key="det_meth_title">Notre Méthodologie (Approche)</h2>
+        <div class="methodology-box">
+            <div class="method-item">
+                <strong data-key="det_meth1_t">01. Basée sur l'analyse (Insights-Driven)</strong>
+                <p data-key="det_meth1_p">Nous utilisons les dernières recherches de l'industrie pour fonder nos conseils sur des données réelles.</p>
+            </div>
+            <div class="method-item">
+                <strong data-key="det_meth2_t">02. Processus Participatif</strong>
+                <p data-key="det_meth2_p">Engagement total avec le client pour assurer une immersion complète dans vos besoins spécifiques.</p>
+            </div>
+            <div class="method-item">
+                <strong data-key="det_meth3_t">03. Personnalisation (Customized)</strong>
+                <p data-key="det_meth3_p">Chaque solution est taillée sur mesure pour votre entreprise, rien n'est générique.</p>
+            </div>
+            <div class="method-item">
+                <strong data-key="det_meth4_t">04. Solution Orientée</strong>
+                <p data-key="det_meth4_p">Nous nous concentrons sur les résultats concrets et durables appartenant au client.</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer class="footer-static">
+    <div class="footer-container">
+        <div class="footer-column">
+            <div class="footer-logo">YAKERAH <span>CREATIONS</span></div>
+            <p class="footer-text" data-key="f_desc">
+                Votre partenaire de croissance spécialisé dans le conseil, la formation et l'accompagnement stratégique. Nous transformons vos visions en résultats concrets à Bukavu et à l'international.
+            </p>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-column">
+            <h3 data-key="f_nav_t">Navigation</h3>
+            <ul class="footer-links">
+                <li><a href="index.html" data-key="f_nav_1">Accueil</a></li>
+                <li><a href="index.html#about" data-key="f_nav_2">À Propos</a></li>
+                <li><a href="index.html#services" data-key="f_nav_3">Nos Services</a></li>
+                <li><a href="index.html#approach" data-key="f_nav_4">Notre Approche</a></li>
+                <li><a href="index.html#contact" data-key="f_nav_5">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h3 data-key="f_contact_t">Contact Us</h3>
+            <div class="footer-info">
+                <p><i class="fas fa-phone-alt"></i> +254 071-531-3244</p>
+                <p><i class="fas fa-envelope"></i> kelly@leadershipgroup.co.ke</p>
+                <p><i class="fas fa-map-marker-alt"></i>  Nairobi, Kenya</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Yakerah Creations. <span data-key="f_rights">Tous droits réservés.</span></p>
+    </div>
+</footer>
+
+    <script>
+const translations = {
+    fr: {
+        back_home: "← Retour à l'accueil",
+        title_main: "Détails de nos Solutions & Services",
+        // Section Engagement
+        det_why_title: "Notre Engagement (Why Us)",
+        det_why_1: "Approche centrée sur le client",
+        det_why_2: "Expertise locale (Bukavu/RDC)",
+        det_why_3: "Standards Internationaux",
+        det_why_4: "Experts métier expérimentés",
+        det_why_5: "Outils testés et approuvés",
+        det_why_6: "Accompagnement de proximité (Follow-up)",
+        // Catalogue Services
+        det_serv_title: "Catalogue Complet des Services",
+        cat_1: "1. Formation et Renforcement des Capacités",
+        cat_1_1: "Conception et gestion de projet",
+        cat_1_2: "Développement du leadership & personnalité",
+        cat_1_3: "Gestion en perspective globale",
+        cat_1_4: "Relations publiques & Communications",
+        cat_1_5: "Stratégie & Planification d'entreprise",
+        cat_1_6: "Développement entrepreneuriat",
+        cat_1_7: "Solutions Branding & Marketing",
+        cat_2: "2. Solutions & Services de Conseil",
+        cat_2_1: "Création & Développement de concepts",
+        cat_2_2: "Rédaction de propositions",
+        cat_2_3: "Solutions de Suivi & Évaluation (M&E)",
+        cat_2_4: "Reporting de projet",
+        cat_2_5: "Relations publiques & Liaison",
+        cat_3: "3. Coaching de Vie et Mentorat",
+        cat_3_1: "Incubation Inbound & Outbound",
+        cat_3_2: "Coaching de vie et Mentorat",
+        cat_3_3: "Renforcement des capacités",
+        cat_4: "4. Business Development Services",
+        cat_4_1: "Incubation d'entreprise",
+        cat_4_2: "Solutions de Branding",
+        cat_4_3: "Stratégies Marketing",
+        // Méthodologie
+        det_meth_title: "Notre Méthodologie (Approche)",
+        det_meth1_t: "01. Basée sur l'analyse (Insights-Driven)",
+        det_meth1_p: "Nous utilisons les dernières recherches de l'industrie pour fonder nos conseils sur des données réelles.",
+        det_meth2_t: "02. Processus Participatif",
+        det_meth2_p: "Engagement total avec le client pour assurer une immersion complète dans vos besoins spécifiques.",
+        det_meth3_t: "03. Personnalisation (Customized)",
+        det_meth3_p: "Chaque solution est taillée sur mesure pour votre entreprise, rien n'est générique.",
+        det_meth4_t: "04. Solution Orientée",
+        det_meth4_p: "Nous nous concentrons sur les résultats concrets et durables appartenant au client.",
+        // Footer
+        f_desc: "Votre partenaire de croissance spécialisé dans le conseil, la formation et l'accompagnement stratégique. Nous transformons vos visions en résultats concrets à Bukavu et à l'international.",
+        f_nav_t: "Navigation", f_nav_1: "Accueil", f_nav_2: "À Propos", f_nav_3: "Nos Services", f_nav_4: "Notre Approche", f_nav_5: "Contact",
+        f_contact_t: "Contacts", f_rights: "Tous droits réservés."
+    },
+    en: {
+        back_home: "← Back to Home",
+        title_main: "Detailed Solutions & Services",
+        // Section Engagement
+        det_why_title: "Our Commitment (Why Us)",
+        det_why_1: "Customer-centric approach",
+        det_why_2: "Local expertise (Bukavu/DRC)",
+        det_why_3: "International Standards",
+        det_why_4: "Experienced subject matter experts",
+        det_why_5: "Tried and tested tools",
+        det_why_6: "Close support (Follow-up)",
+        // Catalogue Services
+        det_serv_title: "Full Service Catalog",
+        cat_1: "1. Training and Capacity Enhancement",
+        cat_1_1: "Project Design and Management",
+        cat_1_2: "Leadership & Personality Development",
+        cat_1_3: "Management in Global Perspective",
+        cat_1_4: "Public Relations & Communications",
+        cat_1_5: "Corporate Strategy & Planning",
+        cat_1_6: "Entrepreneurship Development",
+        cat_1_7: "Branding and Marketing Solutions",
+        cat_2: "2. Consulting Solutions & Services",
+        cat_2_1: "Concept Creation and Development",
+        cat_2_2: "Proposal writing",
+        cat_2_3: "M&E Solutions",
+        cat_2_4: "Project Reporting",
+        cat_2_5: "Public Relations and Liaison Services",
+        cat_3: "3. Life Coaching and Mentorship",
+        cat_3_1: "Inbound and outbound Incubation",
+        cat_3_2: "Life coaching and Mentoring",
+        cat_3_3: "Capacity Enhancement",
+        cat_4: "4. Business Development Services",
+        cat_4_1: "Business Incubation",
+        cat_4_2: "Branding Solutions",
+        cat_4_3: "Marketing Strategies",
+        // Méthodologie
+        det_meth_title: "Our Methodology (Approach)",
+        det_meth1_t: "01. Insights-Driven",
+        det_meth1_p: "We use the latest industry research to ground our advice in real-world data.",
+        det_meth2_t: "02. Participatory Process",
+        det_meth2_p: "Full engagement with the client to ensure complete immersion in your specific needs.",
+        det_meth3_t: "03. Customized Solutions",
+        det_meth3_p: "Each solution is tailor-made for your business; nothing is generic.",
+        det_meth4_t: "04. Solution Oriented",
+        det_meth4_p: "We focus on concrete, sustainable results that belong to the client.",
+        // Footer
+        f_desc: "Your growth partner specialized in consulting, training, and strategic support. We transform your visions into concrete results in Bukavu and internationally.",
+        f_nav_t: "Navigation", f_nav_1: "Home", f_nav_2: "About Us", f_nav_3: "Our Services", f_nav_4: "Our Approach", f_nav_5: "Contact",
+        f_contact_t: "Contact Us", f_rights: "All rights reserved."
+    }
+};
+
+const switcher = document.getElementById('detailsLangSwitcher');
+
+function updatePage(lang) {
+    const data = translations[lang];
+    
+    document.querySelectorAll('[data-key]').forEach(el => {
+        const key = el.getAttribute('data-key');
+        if (data[key]) {
+            // Cette partie permet de garder les icônes FontAwesome intactes (<i>)
+            if (el.querySelector('i')) {
+                const icon = el.querySelector('i').outerHTML;
+                el.innerHTML = icon + ' ' + data[key];
+            } else {
+                el.innerText = data[key];
+            }
+        }
+    });
+
+    // Mise à jour spécifique pour les éléments sans data-key si nécessaire
+    if(document.getElementById('main-title')) document.getElementById('main-title').innerText = data.title_main;
+
+    localStorage.setItem('selectedLang', lang);
+}
+
+if(switcher) {
+    switcher.addEventListener('change', (e) => {
+        updatePage(e.target.value);
+    });
+}
+
+window.onload = () => {
+    const savedLang = localStorage.getItem('selectedLang') || 'fr';
+    if(switcher) switcher.value = savedLang;
+    updatePage(savedLang);
+};
+</script>
+    
+</body>
+</html>

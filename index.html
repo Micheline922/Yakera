@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yakerah Creations</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- SDK Firebase -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+</head>
+<body>
+<nav>
+    <div class="logo">YAKERAH <span>CREATIONS</span></div>
+
+    <!-- Les liens sont maintenant au milieu -->
+    <ul class="nav-links" id="nav-links">
+        <li><a href="#" data-key="nav_home">Accueil</a></li>
+        <li><a href="#about" data-key="nav_about">À Propos</a></li>
+        <li><a href="#services" data-key="nav_services">Services</a></li>
+        <li><a href="#approach" data-key="nav_approach">Approche</a></li>
+        <li><a href="#contact" data-key="nav_contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <select id="langSwitcher">
+            <option value="fr">FR</option>
+            <option value="en">EN</option>
+        </select>
+        <button id="roleToggle" onclick="openLogin()">Admin</button>
+        
+        <!-- Le bouton hamburger est ici maintenant, à la fin -->
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 id="hero-title"></h1>
+            <div class="divider"></div>
+            <p id="hero-subtitle"></p>
+            <a href="#services" class="btn-primary" data-key="btn_discover"></a>
+        </div>
+    </header>
+
+    <section id="services" class="section-padding">
+        <h2 class="section-title" data-key="services_title"></h2>
+        <div id="services-grid" class="grid"></div>
+    </section>
+
+    <!-- SECTION À PROPOS SIMPLIFIÉE -->
+<section id="about" class="section-padding">
+    <div class="container">
+        <div class="simple-about-flex">
+            <div class="about-brief">
+                <h2 class="section-title-left" data-key="why_title">Pourquoi nous choisir ?</h2>
+                <p class="about-intro">Yakerah Creations est votre partenaire stratégique pour une croissance durable à Bukavu et à l'international.</p>
+                <ul class="mini-list">
+                    <li><i class="fas fa-check-circle"></i> Expertise locale & Standards mondiaux</li>
+                    <li><i class="fas fa-check-circle"></i> Accompagnement de proximité</li>
+                </ul>
+                <a href="details.html#about-detail" class="btn-outline">En savoir plus sur nous</a>
+            </div>
+            <div class="about-stats-grid">
+                <div class="stat-mini-box"><h4>5+</h4><p>Expertises</p></div>
+                <div class="stat-mini-box"><h4>100%</h4><p>Client-Centré</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SECTION APPROCHE VISUELLE -->
+<section id="approach" class="section-padding light-bg">
+    <div class="container">
+        <h2 class="section-title" data-key="approach_title">Notre Méthodologie</h2>
+        <div class="approach-steps-visual">
+            <div class="step-v"><span>01</span><p>Analyse</p></div>
+            <div class="step-v"><span>02</span><p>Participatif</p></div>
+            <div class="step-v"><span>03</span><p>Sur-mesure</p></div>
+            <div class="step-v"><span>04</span><p>Solution</p></div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="details.html#methodology" class="btn-primary">Détails de notre approche</a>
+        </div>
+    </div>
+</section>
+
+
+<!-- SECTION CONTACT -->
+<section id="contact" class="section-padding">
+    <div class="container">
+        <div class="contact-modern-box">
+            <div class="contact-info-panel">
+                <h3 data-key="contact_info_t">Coordonnées</h3>
+                <div class="c-item"><i class="fas fa-phone"></i> +254 071-531-3244</div>
+                <div class="c-item"><i class="fas fa-envelope"></i> kelly@leadershipgroup.co.ke</div>
+                <div class="c-item"><i class="fas fa-map-marker-alt"></i> Bukavu, RDC</div>
+            </div>
+            <form id="contactForm" class="contact-form-panel">
+                <input type="text" id="name" placeholder="Nom Complet" required>
+                <input type="email" id="email" placeholder="Email Professionnel" required>
+                <textarea id="message" rows="4" placeholder="Votre projet..."></textarea>
+                
+                <div class="form-group" style="text-align: center; margin-top: 30px;">
+    <!-- On utilise un ID unique : btn-final -->
+    <button type="submit" id="btn-final" class="btn-visible">
+        ENVOYER LE MESSAGE
+    </button>
+</div>
+                
+            </form>
+        </div>
+    </div>
+</section>
+
+    <!-- Modal pour les sous-points -->
+    <div id="modal" class="modal-overlay" onclick="closeModal()">
+        <div class="modal-card" onclick="event.stopPropagation()">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 id="modal-title"></h3>
+            <ul id="modal-list"></ul>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal-overlay">
+        <div class="modal-card login-box">
+            <h3>Connexion Sécurisée</h3>
+            <input type="email" id="adminEmail" placeholder="Email Micheline ou Kelly">
+            <input type="password" id="adminPass" placeholder="Mot de passe">
+            <button onclick="attemptLogin()" class="btn-primary">Entrer</button>
+            <button onclick="document.getElementById('loginModal').style.display='none'" class="btn-cancel">Annuler</button>
+        </div>
+    </div>
+
+    <footer class="footer-static">
+    <div class="footer-container">
+        <!-- Colonne 1 : À propos -->
+        <div class="footer-column">
+            <div class="footer-logo">YAKERAH <span>CREATIONS</span></div>
+            <p class="footer-text" data-key="f_desc">
+                Votre partenaire de croissance spécialisé dans le conseil, la formation et l'accompagnement stratégique. Nous transformons vos visions en résultats concrets à Bukavu et à l'international.
+            </p>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <!-- Colonne 2 : Navigation Rapide -->
+        <div class="footer-column">
+            <h3 data-key="f_nav_t">Navigation</h3>
+            <ul class="footer-links">
+                <li><a href="#" data-key="nav_home">Accueil</a></li>
+                <li><a href="#about" data-key="nav_about">À Propos</a></li>
+                <li><a href="#services" data-key="nav_services">Nos Services</a></li>
+                <li><a href="#approach" data-key="nav_approach">Notre Approche</a></li>
+                <li><a href="#contact" data-key="nav_contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Colonne 3 : Contact & Localisation -->
+        <div class="footer-column">
+            <h3 data-key="f_contact_t">Contact Us</h3>
+            <div class="footer-info">
+                <p><i class="fas fa-phone-alt"></i> +254 071-531-3244</p>
+                <p><i class="fas fa-envelope"></i> kelly@leadershipgroup.co.ke</p>
+                <p><i class="fas fa-map-marker-alt"></i>  Nairobi, Kenya</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barre de copyright -->
+    <div class="footer-bottom">
+        <p>&copy; 2026 Yakerah Creations. <span data-key="f_rights">Tous droits réservés.</span></p>
+    </div>
+</footer>
+
+<section id="admin-section" class="section-padding" style="display:none; background: #f0f2f5; min-height: 100vh; border-top: 5px solid #f39c12;">
+    <div class="container">
+        <div class="admin-header-flex" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+            <h2 style="color: #002147;">Tableau de Bord de Gestion</h2>
+            <button onclick="window.logoutAdmin()" style="padding: 10px 20px; background: #ff4757; color: white; border: none; border-radius: 5px; cursor: pointer;">Déconnexion</button>
+        </div>
+        
+        <div id="admin-stats"></div>
+
+        <div class="messages-container" style="background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+            <h3 style="color: #002147; margin-bottom: 20px;"><i class="fas fa-envelope"></i> Messages Reçus</h3>
+            <div id="messages-list">
+                <p>Chargement des messages en cours...</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script type="module">
+    // 1. IMPORTATIONS
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
+    import { getFirestore, collection, query, orderBy, onSnapshot, doc, deleteDoc, getDoc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+    // 2. CONFIGURATION (Assure-toi que c'est la bonne clé API)
+    const firebaseConfig = {
+        apiKey: "AIzaSyCldpVJpp13jVPkM60CZXUKL8xIZ50uHYM",
+        authDomain: "yakerah-creations.firebaseapp.com",
+        projectId: "yakerah-creations",
+        storageBucket: "yakerah-creations.firebasestorage.app",
+        messagingSenderId: "910901739207",
+        appId: "1:910901739207:web:179c94a01eca6962ab88e2"
+    };
+
+    // 3. INITIALISATION
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // 4. SURVEILLANCE DE L'ÉTAT DE CONNEXION (Persistance)
+    // 4. SURVEILLANCE DE L'ÉTAT DE CONNEXION
+    onAuthStateChanged(auth, async (user) => {
+        const adminSection = document.getElementById('admin-section');
+        if (user) {
+            try {
+                const userRef = doc(db, "users", user.uid);
+                const userSnap = await getDoc(userRef);
+
+                if (userSnap.exists() && userSnap.data().role === "admin") {
+                    // 1. Afficher la section
+                    adminSection.style.display = "block";
+                    
+                    // 2. Lancer les messages
+                    listenToMessages(); 
+
+                    // 3. SCROLL AUTOMATIQUE : On descend vers le dashboard
+                    setTimeout(() => {
+                        adminSection.scrollIntoView({ behavior: 'smooth' });
+                    }, 500);
+
+                } else {
+                    console.error("L'utilisateur n'a pas le rôle admin dans Firestore");
+                    adminSection.style.display = "none";
+                }
+            } catch (err) {
+                console.error("Erreur Firestore:", err);
+            }
+        } else {
+            adminSection.style.display = "none";
+        }
+    });
+    // 5. FONCTION DE CONNEXION
+    async function attemptLogin() {
+        const email = document.getElementById('adminEmail').value.trim();
+        const pass = document.getElementById('adminPass').value;
+
+        if (!email || !pass) {
+            alert("Veuillez remplir tous les champs.");
+            return;
+        }
+
+        try {
+            const userCredential = await signInWithEmailAndPassword(auth, email, pass);
+            // La redirection se fait automatiquement via onAuthStateChanged ci-dessus
+            document.getElementById('loginModal').style.display = 'none';
+            alert("Bienvenue dans votre espace de gestion.");
+        } catch (error) {
+            console.error("Erreur de login:", error.code);
+            if (error.code === 'auth/network-request-failed') {
+                alert("Erreur réseau: Vérifiez votre connexion ou Live Server.");
+            } else if (error.code === 'auth/invalid-api-key') {
+                alert("Clé API Firebase invalide. Vérifiez vos paramètres Google.");
+            } else {
+                alert("Identifiants incorrects ou erreur : " + error.message);
+            }
+        }
+    }
+
+    // 6. ECOUTER LES MESSAGES EN TEMPS RÉEL
+    function listenToMessages() {
+        const q = query(collection(db, "contacts"), orderBy("date", "desc"));
+        
+        onSnapshot(q, (snapshot) => {
+            const listContainer = document.getElementById('messages-list');
+            const statsContainer = document.getElementById('admin-stats');
+            
+            // Stats
+            statsContainer.innerHTML = `
+                <div class="stat-card" style="background: #002147; color: white; padding: 20px; border-radius: 10px; text-align:center;">
+                    <h4 style="font-size: 2rem; color: #f39c12;">${snapshot.size}</h4>
+                    <p>Total Messages</p>
+                </div>
+            `;
+
+            if (snapshot.empty) {
+                listContainer.innerHTML = "<p>Aucun message reçu pour le moment.</p>";
+                return;
+            }
+
+            let tableHTML = `
+                <table style="width:100%; border-collapse: collapse; min-width: 600px;">
+                    <thead>
+                        <tr style="text-align: left; border-bottom: 2px solid #eee;">
+                            <th style="padding: 12px;">Date</th>
+                            <th style="padding: 12px;">Nom</th>
+                            <th style="padding: 12px;">Email</th>
+                            <th style="padding: 12px;">Message</th>
+                            <th style="padding: 12px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            snapshot.forEach((doc) => {
+                const msg = doc.data();
+                const dateStr = msg.date ? new Date(msg.date.seconds * 1000).toLocaleDateString() : "Date inconnue";
+                
+                tableHTML += `
+                    <tr style="border-bottom: 1px solid #eee;">
+                        <td style="padding: 12px;">${dateStr}</td>
+                        <td style="padding: 12px;"><strong>${msg.name}</strong></td>
+                        <td style="padding: 12px;">${msg.email}</td>
+                        <td style="padding: 12px; max-width: 300px;">${msg.message}</td>
+                        <td style="padding: 12px;">
+                            <button onclick="window.deleteMessage('${doc.id}')" style="background: #ff4757; color: white; border: none; padding: 8px; border-radius: 5px; cursor: pointer;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `</tbody></table>`;
+            listContainer.innerHTML = tableHTML;
+        });
+    }
+
+    // 7. SUPPRESSION
+    async function deleteMessage(id) {
+        if (confirm("Voulez-vous vraiment supprimer ce message ?")) {
+            try {
+                await deleteDoc(doc(db, "contacts", id));
+            } catch (error) {
+                alert("Erreur de suppression.");
+            }
+        }
+    }
+
+    // 8. DECONNEXION
+    async function logoutAdmin() {
+        await signOut(auth);
+        window.location.reload();
+    }
+
+    // EXPOSITION GLOBALE pour le HTML
+    window.attemptLogin = attemptLogin;
+    window.deleteMessage = deleteMessage;
+    window.logoutAdmin = logoutAdmin;
+
+</script>
+
+    <script src="script.js"></script>
+</body>
+</html>
